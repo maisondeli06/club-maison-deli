@@ -57,7 +57,7 @@ iframe{display:none}
   <h2>Faisons connaissance</h2>
   <div class="row">
    <div class="f"><label for="pre">Prénom</label><input id="pre" autocomplete="given-name" required></div>
-   <div class="f" style="max-width:150px"><label for="nom">Initiale du nom</label><input id="nom" autocomplete="off" maxlength="2" placeholder="ex. H"></div>
+   <div class="f"><label for="nom">Nom ou initiale</label><input id="nom" autocomplete="family-name" maxlength="40" placeholder="ex. Huynh ou H"></div>
   </div>
   <div class="f"><label for="mail">Email</label><input id="mail" type="email" inputmode="email" autocomplete="email" placeholder="prenom@exemple.fr"></div>
   <div class="f"><label for="tel">Téléphone mobile</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78"></div>
@@ -129,7 +129,7 @@ function phone(raw){let s=raw.replace(/[^\d+]/g,'');let cc='+33';
  if(s.startsWith('+')){const m=s.match(/^\+(33|32|41|352|377|39|34|44|49|1)(\d+)$/);if(m){cc='+'+m[1];s=m[2]}else{s=s.slice(1);cc=''}}
  if(cc&&s.startsWith('0'))s=s.slice(1);return{cc,num:s}}
 $('#f').addEventListener('submit',e=>{e.preventDefault();for(const n of [1,2,3,4]){const x=err(n);if(x){show(n);return fail(x)}}
- const p=phone(v('#tel'));const ini=(v('#nom').match(/\p{L}/u)||[''])[0].toUpperCase();
+ const p=phone(v('#tel'));const nv=v('#nom').replace(/\s+/g,' ');const ini=nv.replace(/[^\p{L}]/gu,'').length<=1?(nv.match(/\p{L}/u)||[''])[0].toUpperCase():nv.charAt(0).toUpperCase()+nv.slice(1);
  const canal=$('#canal').dataset.v==='Autre'?'Autre : '+v('#autre'):$('#canal').dataset.v;
  const j=$('#jour').value,mo=$('#mois').value;
  const data={PRENOM:v('#pre'),NOM:ini,EMAIL:v('#mail').toLowerCase(),SMS:p.cc?p.num:'+'+p.num,SMS__COUNTRY_CODE:p.cc||'',PREFERENCE_COMM:$('#pref').dataset.v==='SMS'?'2':'1',
