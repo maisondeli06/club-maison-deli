@@ -88,7 +88,7 @@ header{background:#8f1d1a;border-radius:99px;padding:6px 18px 6px 6px;width:max-
  <div class="step" data-s="4" hidden>
   <h2>Comment préférez-vous qu'on vous contacte ?</h2>
   <div class="seg wpair" id="pref"></div>
-  <div class="wconsent"><h3>Consentement marketing</h3><label class="chk"><input type="checkbox" id="opt"><span>J'accepte de recevoir les offres et actualités de Maison Deli par email ou SMS, selon ma préférence ci-dessus. Je peux me désinscrire à tout moment.</span></label><p class="note" style="margin:8px 0 0">Facultatif : sans cette case, vous êtes inscrit au club et recevez votre cadeau de bienvenue, mais pas nos offres.</p></div>
+  <div class="wconsent"><h3>Offres Maison Deli</h3><p style="margin:0 0 10px">En rejoignant le club, vous recevrez nos offres et nouveautés Maison Deli par email ou SMS, selon votre préférence ci-dessus. Vous pouvez vous désinscrire à tout moment.</p><label class="chk"><input type="checkbox" id="nopt"><span>Je ne souhaite pas recevoir les offres</span></label><p class="note" style="margin:8px 0 0">Même sans les offres, vous restez inscrit au club et recevez votre cadeau de bienvenue.</p></div>
  </div>
  <p class="note" id="err" role="alert"></p>
  <div class="wnav"><button type="button" class="sec" id="back" style="visibility:hidden">Retour</button><button type="button" id="next">Suivant</button><button id="send" type="submit" hidden>Valider mon inscription</button></div>
@@ -144,7 +144,7 @@ $('#f').addEventListener('submit',e=>{e.preventDefault();for(const n of [1,2,3,4
  const j=$('#jour').value,mo=$('#mois').value;
  const data={PRENOM:v('#pre'),NOM:ini,EMAIL:v('#mail').toLowerCase(),SMS:p.cc?p.num:'+'+p.num,SMS__COUNTRY_CODE:p.cc||'',PREFERENCE_COMM:$('#pref').dataset.v==='SMS'?'2':'1',
   ANNIVERSAIRE:j&&mo?String(j).padStart(2,'0')+'/'+String(mo).padStart(2,'0'):'',CANAL:canal,RESTAURANT:$('#resto').dataset.v,email_address_check:'',locale:'fr'};
- if($('#opt').checked)data.OPT_IN='1';
+ if(!$('#nopt').checked)data.OPT_IN='1';
  $('#send').disabled=true;$('#send').textContent='Envoi…';
  const done=()=>{$('#dTitre').textContent='Félicitations '+data.PRENOM+' !';$('#dTel').textContent=v('#tel');$('#done').hidden=false;$('#f').classList.add('done');window.scrollTo({top:0})};
  const ko=m=>{$('#send').disabled=false;$('#send').textContent='Valider mon inscription';$('#err').textContent=m};
@@ -155,7 +155,7 @@ $('#f').addEventListener('submit',e=>{e.preventDefault();for(const n of [1,2,3,4
   const t=JSON.stringify(j||{}).toLowerCase();
   if(/sms|phone|t[ée]l[ée]phone|mobile/.test(t))return ko('Ce numéro de téléphone est déjà utilisé par un autre membre. Vérifiez-le, ou demandez de l\'aide au comptoir.');
   if(/mail/.test(t))return ko('Cet email ne peut pas être enregistré. Vérifiez-le, ou demandez de l\'aide au comptoir.');
-  if(/opt_in|consent/.test(t))return ko('Merci de cocher la case de consentement pour terminer.');
+  if(/opt_in|consent/.test(t))return ko('Une erreur est survenue, merci de réessayer.');
   ko('L\'inscription n\'a pas pu être enregistrée. Vérifiez vos informations, ou demandez de l\'aide au comptoir.')
  }).catch(()=>{
   // Si la lecture de la réponse est bloquée, on envoie à l'ancienne (sans retour possible).
