@@ -72,6 +72,8 @@ iframe{display:none}
   <h2>Comment nous avez-vous connus ?</h2>
   <div class="seg wchips" id="canal"></div>
   <input id="autre" placeholder="Lequel ? (bouche-à-oreille, Google…)" autocomplete="off" hidden style="margin-top:12px">
+  <h2 style="margin-top:22px;font-size:24px">Quel restaurant Deli fréquentez-vous le plus ?</h2>
+  <div class="seg wchips" id="resto"></div>
  </div>
  <div class="step" data-s="4" hidden>
   <h2>Comment préférez-vous qu'on vous contacte ?</h2>
@@ -102,6 +104,7 @@ function seg(el,opts,val,onch){el.innerHTML='';for(const o of opts){const b=docu
  el.dataset.v=val;el.onclick=e=>{const b=e.target.closest('button');if(!b)return;el.dataset.v=b.textContent;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));onch&&onch(b.textContent)}}
 seg($('#canal'),CANAUX,'Sur place',v=>{$('#autre').hidden=v!=='Autre';if(v==='Autre')$('#autre').focus()});
 seg($('#pref'),['Email','SMS'],'');
+const RESTOS=["Deli Bao","Deli Banh Mi","Deli Roll","Deli Bun Iconic"];seg($('#resto'),RESTOS,'');
 $('#jour').innerHTML='<option value="">Jour</option>'+Array.from({length:31},(_,i)=>`<option>${i+1}</option>`).join('');
 $('#mois').innerHTML='<option value="">Mois</option>'+MOIS.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');
 const v=id=>$(id).value.trim();
@@ -114,6 +117,7 @@ function err(n){
  if(n===1){if(!v('#pre'))return['Indiquez votre prénom.','#pre'];const m=v('#mail');if(!m)return['Indiquez votre email.','#mail'];if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m))return['Cet email ne semble pas valide.','#mail'];if(v('#tel').replace(/\D/g,'').length<9)return['Indiquez votre numéro de téléphone mobile.','#tel']}
  if(n===2&&(!!$('#jour').value!==!!$('#mois').value))return['Choisissez le jour et le mois, ou laissez les deux vides.',null];
  if(n===3&&$('#canal').dataset.v==='Autre'&&!v('#autre'))return['Précisez comment vous nous avez connus.','#autre'];
+ if(n===3&&!$('#resto').dataset.v)return['Choisissez le restaurant Deli que vous fréquentez le plus.',null];
  if(n===4&&!$('#pref').dataset.v)return['Choisissez Email ou SMS.',null];return null}
 function fail(e){$('#err').textContent=e[0];if(e[1])$(e[1]).focus()}
 $('#next').onclick=()=>{const e=err(step);if(e)return fail(e);show(Math.min(4,step+1))};
@@ -129,7 +133,7 @@ $('#f').addEventListener('submit',e=>{e.preventDefault();for(const n of [1,2,3,4
  const canal=$('#canal').dataset.v==='Autre'?'Autre : '+v('#autre'):$('#canal').dataset.v;
  const j=$('#jour').value,mo=$('#mois').value;
  const data={PRENOM:v('#pre'),NOM:ini,EMAIL:v('#mail').toLowerCase(),SMS:p.cc?p.num:'+'+p.num,SMS__COUNTRY_CODE:p.cc||'',PREFERENCE_COMM:$('#pref').dataset.v==='SMS'?'2':'1',
-  ANNIVERSAIRE:j&&mo?String(j).padStart(2,'0')+'/'+String(mo).padStart(2,'0'):'',CANAL:canal,email_address_check:'',locale:'fr'};
+  ANNIVERSAIRE:j&&mo?String(j).padStart(2,'0')+'/'+String(mo).padStart(2,'0'):'',CANAL:canal,RESTAURANT:$('#resto').dataset.v,email_address_check:'',locale:'fr'};
  if($('#opt').checked)data.OPT_IN='1';
  $('#send').disabled=true;$('#send').textContent='Envoi…';
  const done=()=>{$('#dTitre').textContent='Félicitations '+data.PRENOM+' !';$('#dTel').textContent=v('#tel');$('#done').hidden=false;$('#f').classList.add('done');window.scrollTo({top:0})};
