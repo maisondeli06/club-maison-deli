@@ -86,9 +86,9 @@ header{background:#8f1d1a;border-radius:99px;padding:6px 18px 6px 6px;width:max-
   <div class="seg wchips" id="resto"></div>
  </div>
  <div class="step" data-s="4" hidden>
-  <h2>Comment préférez-vous qu'on vous contacte ?</h2>
-  <div class="seg wpair" id="pref"></div>
-  <div class="wconsent"><h3>Offres Maison Deli</h3><p style="margin:0 0 10px">En rejoignant le club, vous recevrez nos offres et nouveautés Maison Deli par email ou SMS, selon votre préférence ci-dessus. Vous pouvez vous désinscrire à tout moment.</p><label class="chk"><input type="checkbox" id="nopt"><span>Je ne souhaite pas recevoir les offres</span></label><p class="note" style="margin:8px 0 0">Même sans les offres, vous restez inscrit au club et recevez votre cadeau de bienvenue.</p></div>
+  <h2>Dernière étape : nos offres</h2>
+  <div class="seg wpair" id="pref" hidden></div>
+  <div class="wconsent"><h3>Offres Maison Deli</h3><p style="margin:0 0 10px">En rejoignant le club, vous recevrez nos offres et nouveautés Maison Deli par email ou SMS. Vous pouvez vous désinscrire à tout moment.</p><label class="chk"><input type="checkbox" id="nopt"><span>Je ne souhaite pas recevoir les offres</span></label><p class="note" style="margin:8px 0 0">Même sans les offres, vous restez inscrit au club et recevez votre cadeau de bienvenue.</p></div>
  </div>
  <p class="note" id="err" role="alert"></p>
  <div class="wnav"><button type="button" class="sec" id="back" style="visibility:hidden">Retour</button><button type="button" id="next">Suivant</button><button id="send" type="submit" hidden>Valider mon inscription</button></div>
@@ -128,7 +128,7 @@ function err(n){
  if(n===2&&(!!$('#jour').value!==!!$('#mois').value))return['Choisissez le jour et le mois, ou laissez les deux vides.',null];
  if(n===3&&$('#canal').dataset.v==='Autre'&&!v('#autre'))return['Précisez comment vous nous avez connus.','#autre'];
  if(n===3&&!$('#resto').dataset.v)return['Choisissez le restaurant Deli que vous fréquentez le plus.',null];
- if(n===4&&!$('#pref').dataset.v)return['Choisissez Email ou SMS.',null];return null}
+ return null}
 function fail(e){$('#err').textContent=e[0];if(e[1])$(e[1]).focus()}
 $('#next').onclick=()=>{const e=err(step);if(e)return fail(e);show(Math.min(4,step+1))};
 $('#back').onclick=()=>show(Math.max(1,step-1));
@@ -142,7 +142,7 @@ $('#f').addEventListener('submit',e=>{e.preventDefault();for(const n of [1,2,3,4
  const p=phone(v('#tel'));const nv=v('#nom').replace(/\s+/g,' ');const ini=nv.replace(/[^\p{L}]/gu,'').length<=1?(nv.match(/\p{L}/u)||[''])[0].toUpperCase():nv.charAt(0).toUpperCase()+nv.slice(1);
  const canal=$('#canal').dataset.v==='Autre'?'Autre : '+v('#autre'):$('#canal').dataset.v;
  const j=$('#jour').value,mo=$('#mois').value;
- const data={PRENOM:v('#pre'),NOM:ini,EMAIL:v('#mail').toLowerCase(),SMS:p.cc?p.num:'+'+p.num,SMS__COUNTRY_CODE:p.cc||'',PREFERENCE_COMM:$('#pref').dataset.v==='SMS'?'2':'1',
+ const data={PRENOM:v('#pre'),NOM:ini,EMAIL:v('#mail').toLowerCase(),SMS:p.cc?p.num:'+'+p.num,SMS__COUNTRY_CODE:p.cc||'',
   ANNIVERSAIRE:j&&mo?String(j).padStart(2,'0')+'/'+String(mo).padStart(2,'0'):'',CANAL:canal,RESTAURANT:$('#resto').dataset.v,email_address_check:'',locale:'fr'};
  if(!$('#nopt').checked)data.OPT_IN='1';
  $('#send').disabled=true;$('#send').textContent='Envoi…';
