@@ -95,8 +95,8 @@ header{background:#8f1d1a;border-radius:99px;padding:6px 18px 6px 6px;width:max-
  <div id="done" hidden>
   <svg aria-hidden="true" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#c8372d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>
   <h2 id="dTitre">Félicitations !</h2>
-  <p class="wsub" style="font-size:18px;color:var(--ink)">Vous faites maintenant partie du club Maison Deli.</p>
-  <div class="wgift"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 21V7"/><path d="M12 7c-2-4-6-3-6 0h6zM12 7c2-4 6-3 6 0h-6z"/></svg><span>Votre boisson ou votre dessert vous attend : donnez simplement votre numéro de téléphone au comptoir.</span></div>
+  <div class="wconsent" style="text-align:left;margin:14px 0"><h3>Dernière étape : confirmez votre email</h3><p style="margin:0">Nous venons d'envoyer un email à <b id="dMail"></b>. Cliquez sur le lien de confirmation pour activer votre inscription au club. Pensez à regarder dans vos spams.</p></div>
+  <div class="wgift"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 21V7"/><path d="M12 7c-2-4-6-3-6 0h6zM12 7c2-4 6-3 6 0h-6z"/></svg><span>Une fois votre email confirmé, votre boisson ou votre dessert vous attend : donnez simplement votre numéro de téléphone au comptoir.</span></div>
   <div class="tel" id="dTel"></div>
   <p class="note">À très vite chez Maison Deli, 17 rue de la Liberté à Nice.</p>
  </div>
@@ -146,7 +146,7 @@ $('#f').addEventListener('submit',e=>{e.preventDefault();for(const n of [1,2,3,4
   ANNIVERSAIRE:j&&mo?String(j).padStart(2,'0')+'/'+String(mo).padStart(2,'0'):'',CANAL:canal,RESTAURANT:$('#resto').dataset.v,email_address_check:'',locale:'fr'};
  if(!$('#nopt').checked)data.OPT_IN='1';
  $('#send').disabled=true;$('#send').textContent='Envoi…';
- const done=()=>{$('#dTitre').textContent='Félicitations '+data.PRENOM+' !';$('#dTel').textContent=v('#tel');$('#done').hidden=false;$('#f').classList.add('done');window.scrollTo({top:0})};
+ const done=()=>{$('#dTitre').textContent='Félicitations '+data.PRENOM+' !';$('#dTel').textContent=v('#tel');$('#dMail').textContent=data.EMAIL;$('#done').hidden=false;$('#f').classList.add('done');window.scrollTo({top:0})};
  const ko=m=>{$('#send').disabled=false;$('#send').textContent='Valider mon inscription';$('#err').textContent=m};
  // Envoi direct au formulaire Brevo : on lit sa réponse pour afficher une erreur si l'inscription est refusée.
  const fd=new FormData();for(const[k,val]of Object.entries(data))fd.append(k,val);
